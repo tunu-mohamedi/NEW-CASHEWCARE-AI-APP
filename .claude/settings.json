@@ -1,0 +1,24 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(New-Item -ItemType Directory -Force \"d:\\\\NIMECHOKA\\\\lib\\\\features\\\\chat\\\\models\")",
+      "PowerShell(New-Item -ItemType Directory -Force \"d:\\\\NIMECHOKA\\\\lib\\\\features\\\\chat\\\\services\")",
+      "PowerShell(New-Item -ItemType Directory -Force \"d:\\\\NIMECHOKA\\\\lib\\\\features\\\\chat\\\\providers\")",
+      "PowerShell(New-Item -ItemType Directory -Force \"d:\\\\NIMECHOKA\\\\lib\\\\features\\\\chat\\\\screens\")",
+      "PowerShell(New-Item -ItemType Directory -Force \"d:\\\\NIMECHOKA\\\\lib\\\\backend\")",
+      "PowerShell(New-Item -ItemType Directory -Force \"d:\\\\NIMECHOKA\\\\lib\\\\features\\\\history\\\\screens\")",
+      "PowerShell(New-Item -ItemType Directory -Force \"d:\\\\NIMECHOKA\\\\lib\\\\features\\\\profile\\\\screens\")",
+      "PowerShell(New-Item -ItemType Directory -Force \"d:\\\\NIMECHOKA\\\\lib\\\\features\\\\help\\\\screens\")",
+      "PowerShell(New-Item -ItemType Directory -Force \"d:\\\\NIMECHOKA\\\\lib\\\\features\\\\admin\\\\screens\")",
+      "PowerShell(flutter devices 2>&1)",
+      "Bash(python -c ' *)",
+      "PowerShell(New-Item -ItemType Directory -Force \"d:\\\\NIMECHOKA\\\\lib\\\\features\\\\feedback\\\\services\")",
+      "PowerShell(New-Item -ItemType Directory -Force \"d:\\\\NIMECHOKA\\\\lib\\\\shared\\\\widgets\")",
+      "Bash(adb devices *)",
+      "PowerShell(adb devices)",
+      "PowerShell(& \"$env:LOCALAPPDATA\\\\Android\\\\Sdk\\\\platform-tools\\\\adb.exe\" devices 2>&1)",
+      "PowerShell($adb = \"$env:LOCALAPPDATA\\\\Android\\\\Sdk\\\\platform-tools\\\\adb.exe\"; & $adb devices)",
+      "PowerShell($adb = \"$env:LOCALAPPDATA\\\\Android\\\\Sdk\\\\platform-tools\\\\adb.exe\"; & $adb install -r \"d:\\\\NIMECHOKA\\\\build\\\\app\\\\outputs\\\\flutter-apk\\\\app-debug.apk\")"
+    ]
+  }
+}

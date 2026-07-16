@@ -1,0 +1,27 @@
+{
+  "anthracnose": {
+    "cause": "Ugonjwa wa kuvu unaosababishwa na Colletotrichum gloeosporioides; unazidi katika hali ya unyevu na mvua nyingi, ukiathiri machipukizi mapya na michanganyiko ya maua.",
+    "pesticide": "Nyunyizia dawa ya kuvu (fungicide) kama vile shaba oxychloride (50% WP) au mancozeb (75% WP) mara dalili zinapoonekana. Kwa milipuko mikubwa, tumia carbendazim au difenoconazole/azoxystrobin. Mchanganyiko wa 1% wa Bordeaux ni chaguo la bei nafuu. Rudia kila wiki 1-2.",
+    "management": "Kata na CHOMA majani, machipukizi, na maua yaliyoathirika. Punguza msongo wa matawi na weka nafasi kati ya miti ili kuboresha mzunguko wa hewa na mwanga. Ondoa majani yaliyoanguka. Epuka kumwagilia juu ya majani. Tumia mbolea ya usawa — nitrogen nyingi inakuza milipuko."
+  },
+  "gumosis": {
+    "cause": "Kansa ya mti/gummosis, kawaida kutoka kwa Lasiodiplodia theobromae au Phytophthora inayoingia kupitia majeraha; utomvu unaotoka kwenye shina au matawi ya msingi.",
+    "pesticide": "Piga scrapu gome lililoathirika hadi tishu yenye afya, kisha paka paste ya Bordeaux au shaba oxychloride. Kwa mashambulizi makubwa, nyunyizia foseti ya aluminium (Aliette) au metalaxyl kwenye mfumo wa mizizi.",
+    "management": "Boresha MIFEREJI ya mashamba na epuka maji kusimama karibu na shina. Zuia majeraha ya shina kutoka kwa zana, mifugo, na wadudu. Funika majeraha yote ya kupogoa haraka kwa lami au paste ya fungicide. Kata na choma matawi na shina zilizokufa kabisa."
+  },
+  "healthy": {
+    "cause": "Hakuna ugonjwa uliogunduliwa — jani linaonekana kuwa na afya njema.",
+    "pesticide": "Hakuna dawa inayohitajika. USINYUNYIZIE kwa tahadhari tu; kemikali zisizo za lazima zinapoteza pesa na kudhuru wadudu wenye manufaa.",
+    "management": "Endelea kukagua shamba kila wiki, hasa wakati wa machipukizi mapya na maua. Dumisha usafi wa shamba, lishe bora, na umwagiliaji unaofaa. Rekodi matokeo ya skani ili kufuatilia mwelekeo wa afya ya mmea."
+  },
+  "leaf_miner": {
+    "cause": "Mabuu ya nondo ya korosho (Acrocercops/Eteoryctis) yanayochimba ndani ya majani laini ya machipukizi mapya, yakiacha madoa ya fedha au njano.",
+    "pesticide": "Lenga machipukizi MAPYA laini wakati madoa yanapoonekana kwanza. Tumia dawa ya kimfumo kama vile imidacloprid, quinalphos au lambda-cyhalothrin. Muda wa upuliziaji ni muhimu zaidi kuliko chaguo la dawa — piga majani mapya yanapokuwa na upana wa sentimita 2-5.",
+    "management": "Kusanya na CHOMA majani yenye madoa ili kuvunja mzunguko wa wadudu. Panga upuliziaji wa dawa kulingana na wakati wa machipukizi mapya. Kagua mashamba kila wiki 2-3 wakati wa msimu wa machipukizi."
+  },
+  "red_rust": {
+    "cause": "Madoa ya majani ya kutu nyekundu yanayosababishwa na mwani mwenye vimelea Cephaleuros virescens; madoa ya velvet ya rangi ya machungwa-kutu, yanayopatikana sana katika maeneo yenye kivuli na unyevu.",
+    "pesticide": "Nyunyizia dawa ya msingi wa shaba — shaba oxychloride (50% WP) au mchanganyiko wa 1% wa Bordeaux. Nyunyizia mara mbili hadi tatu kwa muda wa wiki 2-3 wakati dalili zinaonekana.",
+    "management": "Fungua dari ya mti kwa kupogoa ili kuboresha JUA na mzunguko wa hewa, kupunguza mazingira yenye kivuli na unyevu. Punguza unyevu karibu na mmea kwa usimamizi mzuri wa magugu. Epuka kupogoa kupita kiasi ambapo unyevu mwingi unaendelea."
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(Set-Location \"d:\\\\NIMECHOKA\"; $env:GRADLE_OPTS = \"-Xmx2048m\"; flutter build apk --debug)"
+    ]
+  }
+}
