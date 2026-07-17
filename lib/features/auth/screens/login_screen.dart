@@ -60,8 +60,13 @@ class _LoginScreenState extends ConsumerState<LoginScreen>
       await ActivityLogService.instance.logLogin();
     } catch (e) {
       if (mounted) {
+        final msg = e.toString().toLowerCase().contains('network') ||
+                e.toString().toLowerCase().contains('socket') ||
+                e.toString().toLowerCase().contains('unavailable')
+            ? 'No internet connection. Please connect to Wi-Fi or mobile data to login for the first time. Once logged in you can use the app offline.'
+            : e.toString();
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(e.toString())),
+          SnackBar(content: Text(msg), duration: const Duration(seconds: 6)),
         );
       }
     } finally {

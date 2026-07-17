@@ -27,8 +27,13 @@ final routerProvider = Provider<GoRouter>((ref) {
     initialLocation: '/',
     refreshListenable: _GoRouterRefreshStream(ref),
     redirect: (context, state) {
-      // Use ref.read — reads current snapshot without subscribing here.
-      final isLoggedIn = ref.read(authStateProvider).valueOrNull != null;
+      final authState = ref.read(authStateProvider);
+
+      // Auth is still resolving cached session — hold position, do not redirect.
+      // _GoRouterRefreshStream will fire once the stream emits.
+      if (authState is AsyncLoading) return null;
+
+      final isLoggedIn = authState.valueOrNull != null;
       final userRole = ref.read(userRoleStreamProvider).valueOrNull ?? '';
       final loc = state.matchedLocation;
 
