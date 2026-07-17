@@ -11,7 +11,7 @@ import 'models/leaf_result.dart';
 class LeafAnalyzerService {
   static LeafAnalyzerService? _instance;
 
-  late Interpreter _interpreter;
+  Interpreter? _interpreter;
   late List<String> _labels;
   late double _threshold;
   late List<List<double>> _means;
@@ -19,8 +19,8 @@ class LeafAnalyzerService {
   late Map<String, dynamic> _remedies;
   late Map<String, dynamic> _remediesSw;
   late String _disclaimer;
-  late int _embeddingOutputIndex;
-  late int _probsOutputIndex;
+  int _embeddingOutputIndex = -1;
+  int _probsOutputIndex = -1;
 
   bool _initialized = false;
 
@@ -37,6 +37,7 @@ class LeafAnalyzerService {
     if (_initialized) return;
 
     _interpreter = await Interpreter.fromAsset('assets/cashewcare.tflite');
+    _interpreter!.allocateTensors();
 
     final labelsStr = await rootBundle.loadString('assets/labels.txt');
     _labels = labelsStr.trim().split('\n').map((l) => l.trim()).toList();
@@ -59,7 +60,7 @@ class LeafAnalyzerService {
     final swStr = await rootBundle.loadString('assets/remedies_sw.json');
     _remediesSw = jsonDecode(swStr) as Map<String, dynamic>;
 
-    final outputTensors = _interpreter.getOutputTensors();
+    final outputTensors = _interpreter!.getOutputTensors();
     for (var i = 0; i < outputTensors.length; i++) {
       final shape = outputTensors[i].shape;
       final lastDim = shape.last;
@@ -68,6 +69,14 @@ class LeafAnalyzerService {
       } else if (lastDim == 128) {
         _embeddingOutputIndex = i;
       }
+    }
+
+    if (_embeddingOutputIndex == -1 || _probsOutputIndex == -1) {
+      throw StateError(
+        'cashewcare.tflite: could not find expected output tensors '
+        '(need shapes [1,128] and [1,5]). Got: '
+        '${outputTensors.map((t) => t.shape).toList()}',
+      );
     }
 
     _initialized = true;
@@ -115,7 +124,7 @@ class LeafAnalyzerService {
     outputs[_embeddingOutputIndex] = outputEmbedding;
     outputs[_probsOutputIndex] = outputProbs;
 
-    _interpreter.runForMultipleInputs([inputTensor], outputs);
+    _interpreter!.runForMultipleInputs([inputTensor], outputs);
 
     final probs = List<double>.from(outputProbs[0]);
     final emb = List<double>.from(outputEmbedding[0]);
@@ -229,7 +238,10 @@ class LeafAnalyzerService {
   }
 
   void dispose() {
-    _interpreter.close();
+    if (_initialized) {
+      _interpreter?.close();
+    }
+    _interpreter = null;
     _initialized = false;
     _instance = null;
   }

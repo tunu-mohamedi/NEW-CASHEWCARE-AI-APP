@@ -124,7 +124,7 @@ class _AnalyzerScreenState extends State<AnalyzerScreen>
           Container(
             decoration: const BoxDecoration(
               gradient: LinearGradient(
-                colors: [Color(0xFF1B5E20), Color(0xFF388E3C)],
+                colors: [Color(0xFF7A4A04), Color(0xFFDDA028)],
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
               ),
@@ -200,13 +200,13 @@ class _AnalyzerScreenState extends State<AnalyzerScreen>
                 color: Colors.white,
                 boxShadow: [
                   BoxShadow(
-                    color: const Color(0xFF2E7D32).withValues(alpha: 0.2),
+                    color: const Color(0xFFC8780A).withValues(alpha: 0.2),
                     blurRadius: 30,
                     spreadRadius: 10,
                   ),
                 ],
                 border: Border.all(
-                  color: const Color(0xFF4CAF50).withValues(alpha: 0.4),
+                  color: const Color(0xFFDDA028).withValues(alpha: 0.4),
                   width: 3,
                 ),
               ),
@@ -216,13 +216,13 @@ class _AnalyzerScreenState extends State<AnalyzerScreen>
                   Container(
                     padding: const EdgeInsets.all(20),
                     decoration: BoxDecoration(
-                      color: const Color(0xFF2E7D32).withValues(alpha: 0.1),
+                      color: const Color(0xFFC8780A).withValues(alpha: 0.1),
                       shape: BoxShape.circle,
                     ),
                     child: const Icon(
                       Icons.eco_rounded,
                       size: 64,
-                      color: Color(0xFF2E7D32),
+                      color: Color(0xFFC8780A),
                     ),
                   ),
                   const SizedBox(height: 12),
@@ -248,7 +248,7 @@ class _AnalyzerScreenState extends State<AnalyzerScreen>
               color: Colors.white,
               borderRadius: BorderRadius.circular(16),
               border: Border.all(
-                  color: const Color(0xFF4CAF50).withValues(alpha: 0.3)),
+                  color: const Color(0xFFDDA028).withValues(alpha: 0.3)),
             ),
             child: Row(
               children: [
@@ -272,7 +272,7 @@ class _AnalyzerScreenState extends State<AnalyzerScreen>
           _ActionButton(
             icon: Icons.camera_alt_rounded,
             label: 'take_photo'.tr(),
-            gradient: const [Color(0xFF2E7D32), Color(0xFF66BB6A)],
+            gradient: const [Color(0xFFC8780A), Color(0xFFDDA028)],
             onTap: () => _pickAndAnalyze(ImageSource.camera),
           ),
           const SizedBox(height: 14),
@@ -346,7 +346,7 @@ class _AnalyzerScreenState extends State<AnalyzerScreen>
           const SizedBox(height: 24),
           LinearProgressIndicator(
             backgroundColor: Colors.grey.shade200,
-            color: const Color(0xFF2E7D32),
+            color: const Color(0xFFC8780A),
             borderRadius: BorderRadius.circular(4),
           ),
         ],
@@ -426,17 +426,17 @@ class _OutlineButton extends StatelessWidget {
           color: Colors.white,
           borderRadius: BorderRadius.circular(16),
           border: Border.all(
-              color: const Color(0xFF2E7D32).withValues(alpha: 0.5), width: 1.5),
+              color: const Color(0xFFC8780A).withValues(alpha: 0.5), width: 1.5),
         ),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(icon, color: const Color(0xFF2E7D32), size: 22),
+            Icon(icon, color: const Color(0xFFC8780A), size: 22),
             const SizedBox(width: 10),
             Text(
               label,
               style: const TextStyle(
-                color: Color(0xFF2E7D32),
+                color: Color(0xFFC8780A),
                 fontSize: 16,
                 fontWeight: FontWeight.bold,
               ),
@@ -481,7 +481,7 @@ class _ResultViewState extends State<_ResultView> {
           SliverAppBar(
             expandedHeight: widget.imagePath != null ? 260 : 0,
             pinned: true,
-            backgroundColor: const Color(0xFF1B5E20),
+            backgroundColor: const Color(0xFF7A4A04),
             leading: IconButton(
               icon: const Icon(Icons.arrow_back, color: Colors.white),
               onPressed: widget.onScanAgain,
@@ -1347,12 +1347,12 @@ class _GradientButton extends StatelessWidget {
         height: 56,
         decoration: BoxDecoration(
           gradient: const LinearGradient(
-            colors: [Color(0xFF2E7D32), Color(0xFF66BB6A)],
+            colors: [Color(0xFFC8780A), Color(0xFFDDA028)],
           ),
           borderRadius: BorderRadius.circular(16),
           boxShadow: [
             BoxShadow(
-              color: const Color(0xFF2E7D32).withValues(alpha: 0.35),
+              color: const Color(0xFFC8780A).withValues(alpha: 0.35),
               blurRadius: 10,
               offset: const Offset(0, 5),
             )

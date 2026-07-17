@@ -33,7 +33,12 @@ void main() async {
   Hive.registerAdapter(ScanRecordAdapter());
   await Hive.openBox<String>('prefs');
 
-  await LeafAnalyzerService.instance.initialize();
+  try {
+    await LeafAnalyzerService.instance.initialize();
+  } catch (e) {
+    debugPrint('LeafAnalyzerService init failed: $e');
+    // App continues — analyzeImage will surface the error via its own catch
+  }
   await ScanStorageService.instance.initialize();
 
   runApp(
