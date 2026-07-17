@@ -62,10 +62,19 @@ class AuthService {
       password: password,
     );
     final user = credential.user!;
-    final doc = await _firestore.collection('users').doc(user.uid).get();
-    if (doc.exists && (doc.data()?['suspended'] == true)) {
-      await _auth.signOut();
-      throw Exception('Your account has been suspended. Contact support.');
+    // Check suspension from cache — non-fatal if offline (Firestore returns cached data)
+    try {
+      final doc = await _firestore
+          .collection('users')
+          .doc(user.uid)
+          .get(const GetOptions(source: Source.cache));
+      if (doc.exists && (doc.data()?['suspended'] == true)) {
+        await _auth.signOut();
+        throw Exception('Your account has been suspended. Contact support.');
+      }
+    } catch (e) {
+      // If no cached doc exists yet, skip the check and allow login
+      if (e is Exception && e.toString().contains('suspended')) rethrow;
     }
     return user;
   }
