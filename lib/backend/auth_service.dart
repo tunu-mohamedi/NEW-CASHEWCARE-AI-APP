@@ -1,6 +1,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/foundation.dart';
+import 'package:hive/hive.dart';
 
 import '../features/auth/models/app_user.dart';
 
@@ -37,6 +38,7 @@ class AuthService {
       createdAt: DateTime.now(),
     );
 
+    await Hive.box<String>('prefs').put('last_uid', user.uid);
     debugPrint('Auth user created: ${user.uid}');
 
     try {
@@ -73,9 +75,10 @@ class AuthService {
         throw Exception('Your account has been suspended. Contact support.');
       }
     } catch (e) {
-      // If no cached doc exists yet, skip the check and allow login
       if (e is Exception && e.toString().contains('suspended')) rethrow;
     }
+    // Save UID for offline session restoration
+    await Hive.box<String>('prefs').put('last_uid', user.uid);
     return user;
   }
 
@@ -159,5 +162,6 @@ class AuthService {
 
   Future<void> logout() async {
     await _auth.signOut();
+    await Hive.box<String>('prefs').delete('last_uid');
   }
 }

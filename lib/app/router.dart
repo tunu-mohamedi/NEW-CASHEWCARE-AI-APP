@@ -1,3 +1,4 @@
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -23,27 +24,35 @@ import '../features/specialist/screens/specialist_screen.dart';
 // Router is created once and NEVER recreated on profile updates.
 // refreshListenable triggers re-evaluation of redirect when auth or role changes.
 final routerProvider = Provider<GoRouter>((ref) {
+  // Use synchronous currentUser — populated from device cache instantly, no network needed.
+  // Fall back to Hive-stored UID for offline sessions where Firebase hasn't restored yet.
+  final hasCachedSession = FirebaseAuth.instance.currentUser != null ||
+      (Hive.box<String>('prefs').get('last_uid') ?? '').isNotEmpty;
+  final initialLocation = hasCachedSession ? '/dashboard' : '/';
+
   final router = GoRouter(
-    initialLocation: '/',
+    initialLocation: initialLocation,
     refreshListenable: _GoRouterRefreshStream(ref),
     redirect: (context, state) {
       final authState = ref.read(authStateProvider);
+      final prefs = Hive.box<String>('prefs');
 
       // Auth is still resolving cached session — hold position, do not redirect.
-      // _GoRouterRefreshStream will fire once the stream emits.
       if (authState is AsyncLoading) return null;
 
-      final isLoggedIn = authState.valueOrNull != null;
+      final firebaseLoggedIn = authState.valueOrNull != null;
+      // Offline fallback: trust the Hive-stored UID from last successful login.
+      final offlineUid = prefs.get('last_uid') ?? '';
+      final isLoggedIn = firebaseLoggedIn || offlineUid.isNotEmpty;
+
       final userRole = ref.read(userRoleStreamProvider).valueOrNull ?? '';
       final loc = state.matchedLocation;
 
-      // Show onboarding on first run (Hive box is always open by this point).
-      final onboardingDone =
-          Hive.box<String>('prefs').get('onboarding_done') == 'true';
+      // Show onboarding on first run.
+      final onboardingDone = prefs.get('onboarding_done') == 'true';
       if (!onboardingDone && loc != '/onboarding') return '/onboarding';
 
-      final isAuthRoute =
-          loc == '/' || loc == '/login' || loc == '/register';
+      final isAuthRoute = loc == '/' || loc == '/login' || loc == '/register';
 
       if (!isLoggedIn && !isAuthRoute && loc != '/onboarding') return '/';
       if (isLoggedIn && isAuthRoute) return '/dashboard';
@@ -74,9 +83,7 @@ final routerProvider = Provider<GoRouter>((ref) {
 
 class _GoRouterRefreshStream extends ChangeNotifier {
   _GoRouterRefreshStream(Ref ref) {
-    // Notify router when auth state changes (login / logout)
     ref.listen(authStateProvider, (_, __) => notifyListeners());
-    // Notify router when the user's role changes (e.g. Firestore console update)
     ref.listen(userRoleStreamProvider, (_, __) => notifyListeners());
   }
 }
